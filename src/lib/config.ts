@@ -218,3 +218,11 @@ export const favoriteMovies: FavoriteMovie[] = [
     letterboxd: "https://letterboxd.com/film/superbad/",
   },
 ];
+
+export const sunsetPhotos: string[] = [
+  "/sunsets/IMG_3413.jpg",
+  "/sunsets/IMG_3415.jpg",
+  "/sunsets/IMG_3417.jpg",
+  "/sunsets/IMG_3418.jpg",
+  "/sunsets/IMG_3419.jpg",
+];

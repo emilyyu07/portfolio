@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import AirpodsHoverTrigger from "@/components/misc/AirpodsHoverTrigger";
+import CameraTrigger from "@/components/misc/CameraTrigger";
 import HokaHoverTrigger from "@/components/misc/HokaHoverTrigger";
 import MovieHoverTrigger from "@/components/misc/MovieHoverTrigger";
 
@@ -42,6 +43,10 @@ const assetConfig = {
     src: "/movie.png",
     alt: "Movie ticket stub",
     className: "misc-movie",
+  },
+  camera: {
+    src: "/Canon.png",
+    alt: "Canon digital camera",
   },
   raspberries: {
     src: "/raspberries.png",
@@ -144,6 +149,13 @@ export function Misc() {
             />
           </div>
 
+          <div className="misc-slot misc-slot-camera">
+            <CameraTrigger
+              cameraSrc={assetConfig.camera.src}
+              cameraAlt={assetConfig.camera.alt}
+            />
+          </div>
+
           <div className="misc-slot misc-slot-raspberries">
             <MiscAsset {...assetConfig.raspberries} />
             <div className="misc-curved-text misc-curved-text-raspberries">
@@ -191,7 +203,7 @@ export function Misc() {
           font-family: var(--font-terminal);
           font-size: var(--section-command-size);
           font-weight: 400;
-          letter-spacing: 0.24em;
+          letter-spacing: var(--track-wide);
           color: var(--text);
         }
 
@@ -209,8 +221,8 @@ export function Misc() {
         .misc-stage {
           position: relative;
           width: 100%;
-          max-width: 900px;
-          height: 520px;
+          max-width: 1040px;
+          height: 600px;
           margin: 0 auto;
         }
 
@@ -219,34 +231,40 @@ export function Misc() {
         }
 
         .misc-slot-succulent {
-          top: 40px;
-          left: -70px;
+          top: 30px;
+          left: -20px;
           width: 250px;
         }
 
         .misc-slot-hokas {
-          bottom: 280px;
+          bottom: 360px;
           left: 36px;
           width: 350px;
         }
 
         .misc-slot-sticky {
-          top: 50px;
-          left: 50%;
+          top: 10px;
+          left: 47%;
           width: 140px;
           margin-left: -70px;
           z-index: 2;
         }
 
         .misc-slot-airpods {
-          top: 70px;
-          right: 60px;
+          top: 130px;
+          right: 50px;
           width: 140px;
         }
 
+        .misc-slot-camera {
+          bottom: 140px;
+          left: calc(50% - 50px);
+          width: 270px;
+        }
+
         .misc-slot-raspberries {
-          right: 12px;
-          bottom: 18px;
+          right: 10px;
+          bottom: 30px;
           width: 230px;
         }
 
@@ -297,14 +315,6 @@ export function Misc() {
           transform: rotate(98deg) translateY(-8px);
         }
 
-        .misc-movie {
-          transform: rotate(-20deg);
-        }
-
-        .movie-hover-trigger:hover .misc-movie {
-          transform: rotate(-42deg) translateY(-8px);
-        }
-
         .misc-airpods {
           transform: rotate(40deg);
         }
@@ -313,12 +323,20 @@ export function Misc() {
           transform: rotate(11deg) translateY(-6px);
         }
 
+        .misc-camera {
+          transform: rotate(-6deg);
+        }
+
+        .misc-camera:hover {
+          transform: rotate(-6deg) translateY(-8px);
+        }
+
         .misc-raspberries {
-          transform: rotate(-5deg);
+          transform: rotate(7deg);
         }
 
         .misc-raspberries:hover {
-          transform: rotate(-5deg) translateY(-8px);
+          transform: rotate(7deg) translateY(-8px);
         }
 
         .misc-curved-text {
@@ -348,17 +366,29 @@ export function Misc() {
 
         .misc-curved-text-succulent {
           inset: -10px -12px -20px -24px;
-          color: color-mix(in srgb, #4a7c59 78%, transparent);
+          color: color-mix(in srgb, var(--text) 78%, transparent);
         }
 
         .misc-curved-text-raspberries {
           inset: -10px -24px -20px -12px;
-          color: color-mix(in srgb, #c8464a 76%, transparent);
+          color: color-mix(in srgb, var(--text) 56%, transparent);
         }
 
         .misc-slot-succulent:hover .misc-curved-text-succulent,
         .misc-slot-raspberries:hover .misc-curved-text-raspberries {
           opacity: 1;
+        }
+
+        @media (max-width: 1100px) {
+          .misc-slot-camera {
+            left: calc(50% - 40px);
+            width: 230px;
+          }
+
+          .misc-slot-raspberries {
+            right: 0;
+            width: 190px;
+          }
         }
 
         @media (max-width: 767px) {
@@ -384,6 +414,12 @@ export function Misc() {
             top: 20px;
             right: 10px;
             width: 92px;
+          }
+
+          .misc-slot-camera {
+            bottom: 10px;
+            left: 24%;
+            width: 180px;
           }
 
           .misc-slot-raspberries {
@@ -419,6 +455,7 @@ export function Misc() {
           .misc-slot-hokas,
           .misc-slot-sticky,
           .misc-slot-airpods,
+          .misc-slot-camera,
           .misc-slot-raspberries {
             width: auto;
           }
@@ -426,28 +463,21 @@ export function Misc() {
           .misc-succulent,
           .misc-hokas,
           .misc-airpods,
+          .misc-camera,
           .misc-raspberries {
             transform: none;
-          }
-
-          .misc-movie {
-            transform: rotate(-42deg);
           }
 
           .misc-succulent:hover,
           .misc-hokas:hover,
           .misc-airpods:hover,
-          .misc-raspberries:hover,
-          .misc-movie:hover {
+          .misc-camera:hover,
+          .misc-raspberries:hover {
             transform: translateY(-8px);
           }
 
           .airpods-hover-trigger:hover .misc-airpods {
             transform: translateY(-8px);
-          }
-
-          .movie-hover-trigger:hover .misc-movie {
-            transform: rotate(-42deg) translateY(-8px);
           }
 
           .misc-slot-succulent .misc-object {
@@ -466,6 +496,10 @@ export function Misc() {
 
           .misc-slot-airpods .misc-object {
             width: 92px;
+          }
+
+          .misc-slot-camera .misc-object {
+            width: 220px;
           }
 
           .misc-slot-raspberries .misc-object {

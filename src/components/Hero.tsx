@@ -53,9 +53,9 @@ function TypewriterLine({
   }, [start, text]);
 
   return (
-    <div className="flex items-center gap-2 whitespace-nowrap courier-text text-[clamp(1.25rem,1.8vw,1.15rem)] tracking-[0.08em] text-[var(--text)]">
-      <span>{">_"}</span>
-      <span className="min-h-[1.4em]">
+    <div className="flex items-start gap-2 whitespace-nowrap courier-text text-[length:min(var(--section-command-size),3cqw)] leading-[1.5] tracking-[var(--track-label)] text-[var(--text)]">
+      <span className="shrink-0">{">_"}</span>
+      <span className="min-h-[1.5em]">
         {visibleText}
         {(active || persistCursor) && <span className="type-cursor">|</span>}
       </span>
@@ -97,8 +97,8 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1280px] items-center px-5 pb-24 pt-24 md:px-12">
         <div className="hero-layout w-full">
-          <div className="hero-copy max-w-[34rem]">
-            <h1 className="text-[clamp(4.9rem,13vw,10.5rem)] font-[700] leading-[0.9] tracking-[0.01em] text-[var(--text)]">
+          <div className="hero-copy max-w-[42rem]">
+            <h1 className="text-[clamp(4.9rem,13vw,10.5rem)] font-[600] leading-[0.9] tracking-[0.01em] text-[var(--text)]">
               <span className="block">emily</span>
               <span className="block">yu :)</span>
             </h1>
@@ -134,7 +134,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={showHint ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="absolute bottom-10 left-5 courier-text text-[0.9rem] tracking-[0.22em] text-[var(--text)] md:left-12"
+          className="absolute bottom-10 left-5 courier-text text-[0.9rem] tracking-[var(--track-wide)] text-[var(--muted)] md:left-12"
         >
           scroll to continue
         </motion.div>

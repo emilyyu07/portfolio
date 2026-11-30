@@ -42,6 +42,26 @@ export const siteData = {
   ],
   projects: [
     {
+      name: "touch/",
+      stack: "Python, pytest, Hypothesis, mypy",
+      description:
+        "a deterministic limit order book and matching engine in Python, with an interactive visualizer that replays every trade.",
+      descriptionTbd: true,
+      href: "https://github.com/emilyyu07/matching-engine.git",
+      previewName: "touch",
+      previewImage: "/project/Touch.png",
+    },
+    {
+      name: "bathroom-bestie/",
+      stack: "TypeScript, React Native (Expo), Fastify, PostgreSQL, Gemini API",
+      description:
+        "hack the valley 11 winner - a deterministic safety net for a night out that alerts your friends when the plan goes off-script.",
+      descriptionTbd: true,
+      href: "https://github.com/emilyyu07/bathroom-bestie.git",
+      previewName: "bathroom-bestie",
+      previewImage: "/project/BathroomBestie.png",
+    },
+    {
       name: "marketcheck/",
       stack: "Python, Polars, Typer, Pydantic",
       description:
@@ -121,11 +141,6 @@ export const siteData = {
       label: "Email",
       href: "mailto:hello@emily.yu1@uwaterloo.ca",
       shortLabel: "email",
-    },
-    {
-      label: "Instagram",
-      href: "https://www.instagram.com/__emilyyu_",
-      shortLabel: "instagram",
     },
   ],
 } as const;

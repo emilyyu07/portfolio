@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { PolaroidFrame } from "@/components/PolaroidFrame";
 import { siteData } from "@/lib/siteData";
 
 const sectionReveal = {
@@ -40,14 +41,27 @@ export function About() {
       variants={sectionReveal}
       className="mx-auto w-full max-w-[1280px] scroll-mt-24 px-5 py-24 md:px-12"
     >
-      <div className="max-w-[43rem]">
-        <div className="about-terminal">
-          <p className="about-command">$ cat about.md</p>
-          <p className="about-blurb">{siteData.intro}</p>
-          <p className="about-idle">
-            <span className="about-prompt">~$</span>
-            <span className="about-cursor">▌</span>
-          </p>
+      <div className="about-intro-grid">
+        <div className="max-w-[43rem]">
+          <div className="about-terminal">
+            <p className="about-command">$ cat about.md</p>
+            <p className="about-blurb">{siteData.intro}</p>
+            <p className="about-idle">
+              <span className="about-prompt">~$</span>
+              <span className="about-cursor">▌</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="about-polaroid-column" aria-hidden="false">
+          <PolaroidFrame
+            src="/intro.jpg"
+            alt="Emily at Waterloo Engineering Day, covered in purple paint"
+            className="polaroid-small"
+            rotation="right"
+            priority={false}
+            sizes="(max-width: 1023px) 200px, 216px"
+          />
         </div>
       </div>
 
@@ -56,7 +70,8 @@ export function About() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.32 }}
         variants={listReveal}
-        className="mt-14 grid gap-[1.8rem]"
+        id="experience"
+        className="mt-14 grid scroll-mt-28 gap-[1.8rem]"
       >
         <p className="experience-command">$ ls -l experience/</p>
         {siteData.experiences.map((experience) => (
@@ -66,17 +81,17 @@ export function About() {
             className="grid gap-5 border-b border-[var(--border)] pb-7 md:grid-cols-[1.35fr_0.9fr] md:items-start"
           >
             <div>
-              <p className="courier-text text-[1rem] tracking-[0.18em] text-[var(--text)]">
+              <p className="courier-text text-[1rem] tracking-[var(--track-label)] text-[var(--text)]">
                 {">_"} {experience.role}
               </p>
               <p className="meta-text pl-8 pt-3">{experience.subtext}</p>
             </div>
 
             <div className="flex flex-col gap-2 text-right text-[var(--muted)] md:items-end">
-              <span className="text-[1rem] font-[400] tracking-[0.08em] text-[var(--text)]">
+              <span className="text-[1rem] font-[400] tracking-[var(--track-label)] text-[var(--text)]">
                 {experience.company}
               </span>
-              <span className="text-[0.85rem] tracking-[0.16em] text-[var(--muted)]">
+              <span className="text-[0.85rem] tracking-[var(--track-wide)] text-[var(--muted)]">
                 {experience.timeFrame}
               </span>
             </div>

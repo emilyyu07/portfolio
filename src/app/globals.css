@@ -4,39 +4,44 @@
   font-family: "Satoshi", sans-serif;
   --font-body: "Satoshi", sans-serif;
   --font-terminal: "Intel One Mono", "Courier New", Courier, monospace;
-  --bg: #ffffe3;
-  --text: #0c132e;
-  --text-muted: #0c132e;
-  --muted: #0c132e;
-  --border: rgba(29, 37, 69, 0.12);
-  --border-hover: rgba(29, 37, 69, 0.22);
-  --accent: #0c132e;
-  --progress: #0c132e;
-  --highlight: rgba(29, 37, 69, 0.16);
-  --nav-bg: rgba(255, 255, 227, 0.82);
-  --panel: rgba(29, 37, 69, 0.08);
-  --bg-secondary: rgba(29, 37, 69, 0.08);
-  --chip-bg: rgba(255, 255, 227, 0.42);
-  --chip-border: rgba(12, 19, 46, 0.26);
+  --bg: #f1eee2;
+  --text: #070b1d;
+  --text-muted: rgba(7, 11, 29, 0.62);
+  --muted: rgba(7, 11, 29, 0.62);
+  --accent-soft: #9db8a5;
+  --track-tight: 0.02em;
+  --track-label: 0.08em;
+  --track-wide: 0.16em;
+  --border: rgba(7, 11, 29, 0.12);
+  --border-hover: rgba(7, 11, 29, 0.22);
+  --accent: #070b1d;
+  --progress: #070b1d;
+  --highlight: rgba(7, 11, 29, 0.16);
+  --nav-bg: rgba(241, 238, 226, 0.82);
+  --panel: rgba(7, 11, 29, 0.08);
+  --bg-secondary: rgba(7, 11, 29, 0.08);
+  --chip-bg: rgba(241, 238, 226, 0.42);
+  --chip-border: rgba(7, 11, 29, 0.26);
   --chip-highlight: rgba(255, 255, 255, 0.34);
-  --section-command-size: clamp(1.25rem, 1.8vw, 1.15rem);
+  --section-command-size: clamp(1rem, 1.4vw, 1.25rem);
 }
 
 html[data-theme="dark"] {
-  --bg: #0c132e;
-  --text: #ffffe3;
-  --text-muted: #ffffe3;
-  --muted: #ffffe3;
-  --border: rgba(255, 255, 227, 0.14);
-  --border-hover: rgba(255, 255, 227, 0.24);
-  --accent: #ffffe3;
-  --progress: #ffffe3;
-  --highlight: rgba(255, 255, 227, 0.22);
-  --nav-bg: rgba(12, 19, 46, 0.82);
-  --panel: rgba(255, 255, 227, 0.08);
-  --bg-secondary: rgba(255, 255, 227, 0.08);
-  --chip-bg: rgba(255, 255, 227, 0.12);
-  --chip-border: rgba(255, 255, 227, 0.32);
+  --bg: #070b1d;
+  --text: #f1eee2;
+  --text-muted: rgba(241, 238, 226, 0.62);
+  --muted: rgba(241, 238, 226, 0.62);
+  --accent-soft: #7f9a88;
+  --border: rgba(241, 238, 226, 0.14);
+  --border-hover: rgba(241, 238, 226, 0.24);
+  --accent: #f1eee2;
+  --progress: #f1eee2;
+  --highlight: rgba(241, 238, 226, 0.22);
+  --nav-bg: rgba(7, 11, 29, 0.82);
+  --panel: rgba(241, 238, 226, 0.08);
+  --bg-secondary: rgba(241, 238, 226, 0.08);
+  --chip-bg: rgba(241, 238, 226, 0.12);
+  --chip-border: rgba(241, 238, 226, 0.32);
   --chip-highlight: rgba(255, 255, 255, 0.2);
 }
 
@@ -66,7 +71,8 @@ img {
 }
 
 ::selection {
-  background: var(--highlight);
+  background: var(--accent-soft);
+  color: var(--bg);
 }
 
 .courier-text {
@@ -83,7 +89,7 @@ img {
 .meta-text {
   font-family: var(--font-terminal);
   font-size: 0.9rem;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--track-wide);
   color: var(--muted);
 }
 
@@ -97,11 +103,11 @@ img {
 
 .about-command,
 .experience-command {
-  letter-spacing: 0.02em;
+  letter-spacing: var(--track-tight);
 }
 
 .projects-command {
-  letter-spacing: 0.15em;
+  letter-spacing: var(--track-tight);
   margin-bottom: 48px;
 }
 
@@ -179,7 +185,7 @@ img {
   font-family: var(--font-terminal);
   font-size: 1.05rem;
   color: var(--text);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--track-tight);
 }
 
 .project-stack {
@@ -195,18 +201,13 @@ img {
   font-family: var(--font-terminal);
   font-size: 0.78rem;
   color: var(--text);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--track-label);
   line-height: 1;
   white-space: nowrap;
-  padding: 0.38rem 0.62rem;
-  border-radius: 999px;
-  border: 1px solid var(--chip-border);
-  background: var(--chip-bg);
-  backdrop-filter: blur(8px) saturate(92%);
-  -webkit-backdrop-filter: blur(8px) saturate(92%);
-  box-shadow:
-    inset 0 1px 0 var(--chip-highlight),
-    0 1px 2px rgba(0, 0, 0, 0.1);
+  padding: 0.34rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-hover);
+  background: transparent;
 }
 
 .project-desc {
@@ -250,19 +251,18 @@ img {
 .project-preview {
   width: 220px;
   height: 144px;
-  background: #141414;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border-hover);
+  border-radius: 4px;
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
   padding: 22px 7px 7px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .project-row:hover .project-preview {
-  transform: scale(1.03);
+  border-color: var(--text-muted);
 }
 
 .project-preview::before {
@@ -283,9 +283,9 @@ img {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 4px;
+  border-radius: 2px;
   overflow: hidden;
-  background: #0f0f0f;
+  background: var(--panel);
 }
 
 .project-preview-image {
@@ -315,13 +315,13 @@ img {
   z-index: 80;
   width: 238px;
   padding: 12px 12px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #191414;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.32),
+    0 8px 24px rgba(7, 11, 29, 0.14),
     0 0 0 1px rgba(255, 255, 255, 0.04);
-  color: #fff;
+  color: var(--text);
   font-family:
     "Circular Std", "Circular", "Spotify Circular", "Helvetica Neue", Arial,
     sans-serif;
@@ -374,7 +374,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #1DB954;
+  color: var(--accent-soft);
 }
 
 .airpods-song-link {
@@ -386,7 +386,7 @@ img {
 }
 
 .airpods-song-link:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--panel);
 }
 
 .airpods-song-display {
@@ -403,20 +403,20 @@ img {
   height: 132px;
   border-radius: 6px;
   object-fit: cover;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 4px 10px rgba(7, 11, 29, 0.15);
 }
 
 .airpods-song-cover-fallback {
   background:
     radial-gradient(
       circle at 22% 18%,
-      rgba(255, 255, 255, 0.12),
+      var(--panel),
       transparent 52%
     ),
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.08),
-      #282828
+      var(--panel),
+      var(--panel)
     );
 }
 
@@ -435,12 +435,12 @@ img {
   padding-top: 5px;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .airpods-song-artist {
   font-size: 12px;
-  color: #b3b3b3;
+  color: var(--text-muted);
 }
 
 .airpods-music-controls {
@@ -461,7 +461,7 @@ img {
   height: 32px;
   padding: 0;
   background: transparent;
-  color: #b3b3b3;
+  color: var(--text-muted);
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -471,19 +471,19 @@ img {
 }
 
 .airpods-music-button.is-subtle {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
 }
 
 .airpods-music-button.is-primary {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+  background: var(--panel);
 }
 
 .airpods-music-button:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  border-color: var(--border-hover);
+  background: var(--panel);
+  color: var(--text);
 }
 
 .airpods-music-chevron {
@@ -497,13 +497,13 @@ img {
   margin-top: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--panel);
 }
 
 .airpods-music-progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: #1DB954;
+  background: var(--accent-soft);
   transition: width 0.26s ease;
 }
 
@@ -514,13 +514,13 @@ img {
   z-index: 80;
   width: 238px;
   padding: 12px 12px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #14181C;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.32),
+    0 8px 24px rgba(7, 11, 29, 0.14),
     0 0 0 1px rgba(255, 255, 255, 0.04);
-  color: #9ab;
+  color: var(--text-muted);
   font-family:
     "Graphik", "TitilliumWeb", "Helvetica Neue", Arial, sans-serif;
   opacity: 0;
@@ -572,7 +572,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #40BCF4;
+  color: var(--accent-soft);
 }
 
 .movie-film-link {
@@ -584,7 +584,7 @@ img {
 }
 
 .movie-film-link:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--panel);
 }
 
 .movie-display {
@@ -601,20 +601,20 @@ img {
   height: 190px;
   border-radius: 6px;
   object-fit: cover;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 4px 10px rgba(7, 11, 29, 0.15);
 }
 
 .movie-cover-fallback {
   background:
     radial-gradient(
       circle at 22% 18%,
-      rgba(255, 255, 255, 0.08),
+      var(--panel),
       transparent 52%
     ),
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.06),
-      #1c2228
+      var(--panel),
+      var(--panel)
     );
 }
 
@@ -629,7 +629,7 @@ img {
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .movie-controls {
@@ -650,7 +650,7 @@ img {
   height: 32px;
   padding: 0;
   background: transparent;
-  color: #9ab;
+  color: var(--text-muted);
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -660,19 +660,19 @@ img {
 }
 
 .movie-button.is-subtle {
-  color: rgba(153, 170, 187, 0.5);
+  color: var(--text-muted);
 }
 
 .movie-button.is-primary {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border);
+  background: var(--panel);
 }
 
 .movie-button:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  border-color: var(--border-hover);
+  background: var(--panel);
+  color: var(--text);
 }
 
 .movie-chevron {
@@ -686,13 +686,13 @@ img {
   margin-top: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--panel);
 }
 
 .movie-progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: #40BCF4;
+  background: var(--accent-soft);
   transition: width 0.26s ease;
 }
 
@@ -727,8 +727,8 @@ img {
 .hokas-hover-trigger::before {
   content: "";
   position: absolute;
-  top: 50%;
-  right: 100%;
+  top: 72%;
+  left: 100%;
   width: 18px;
   height: 238px;
   transform: translateY(-50%);
@@ -736,22 +736,22 @@ img {
 
 .hokas-strava-card {
   position: absolute;
-  top: 50%;
-  right: calc(100% + 12px);
+  top: 72%;
+  left: calc(100% + 12px);
   z-index: 80;
   width: 238px;
   padding: 12px 14px 11px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #1a1a1a;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.5),
+    0 8px 24px rgba(7, 11, 29, 0.14),
     0 0 0 0.5px rgba(255, 255, 255, 0.06) inset;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-50%) translateX(8px) scale(0.97);
+  transform: translateY(-50%) translateX(-8px) scale(0.97);
   transition:
     opacity 0.24s ease,
     transform 0.24s ease;
@@ -790,7 +790,7 @@ img {
   align-items: flex-start;
   gap: 5px;
   text-decoration: none;
-  color: #ffffff;
+  color: var(--text);
 }
 
 .hokas-strava-wordmark {
@@ -807,17 +807,17 @@ img {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--text);
 }
 
 .hokas-strava-cta {
   font-family: var(--font-body);
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
 }
 
 .hokas-strava-link:hover .hokas-strava-cta {
-  color: #FC4C02;
+  color: var(--accent-soft);
 }
 
 .movie-hover-trigger {
@@ -923,6 +923,7 @@ img {
 }
 
 .hero-copy {
+  container-type: inline-size;
   position: relative;
   z-index: 1;
 }
@@ -1087,7 +1088,7 @@ img {
   background:
     linear-gradient(
       180deg,
-      rgba(255, 255, 227, 0.12) 0%,
+      rgba(241, 238, 226, 0.12) 0%,
       rgba(255, 245, 232, 0.08) 20%,
       rgba(15, 18, 30, 0.48) 58%,
       rgba(10, 11, 18, 0.72) 100%
@@ -1109,7 +1110,7 @@ img {
 .footer-clock-command {
   font-family: var(--font-terminal);
   font-size: 0.85rem;
-  color: #ffffe3;
+  color: #f1eee2;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -1117,7 +1118,7 @@ img {
 .footer-clock-output {
   font-family: var(--font-terminal);
   font-size: 0.85rem;
-  color: #ffffe3;
+  color: #f1eee2;
   font-weight: 700;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -1260,5 +1261,179 @@ img {
 
   .project-desc {
     font-size: 13px;
+  }
+}
+
+/* Canon camera (misc): photos cycle inside the LCD.
+   Screen rect measured from Canon.png (621x402): x67 y124 w267 h202. */
+.camera-trigger {
+  position: relative;
+}
+
+.misc-camera {
+  isolation: isolate;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: none;
+  font: inherit;
+  color: inherit;
+}
+
+.camera-screen {
+  position: absolute;
+  left: 10.79%;
+  top: 30.85%;
+  width: 43%;
+  height: 50.25%;
+  overflow: hidden;
+  /* the LCD in the PNG is flat white, so multiply lets the photo show through */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.camera-photo {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  filter: saturate(0.92) contrast(0.96);
+}
+
+.camera-photo.is-active {
+  opacity: 1;
+}
+
+/* shutter flash on each click */
+.camera-flash {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camera-flash.is-flashing {
+  animation: cameraFlash 0.35s ease-out;
+}
+
+@keyframes cameraFlash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.camera-caption {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-terminal);
+  font-size: 0.72rem;
+  letter-spacing: var(--track-label);
+  color: var(--text-muted);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.misc-camera:hover + .camera-caption,
+.misc-camera:focus-visible + .camera-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-photo {
+    transition: none;
+  }
+
+  .camera-flash.is-flashing {
+    animation: none;
+  }
+}
+
+/* "admit one" ticket (misc): angled closer to horizontal.
+   Lives here (not in Misc.tsx styled-jsx) so it reaches MovieHoverTrigger. */
+.misc-object.misc-movie {
+  transform: rotate(-78deg);
+  transition: transform 0.25s ease;
+}
+
+.movie-hover-trigger:hover .misc-object.misc-movie {
+  transform: rotate(-98deg) translateY(-8px);
+}
+
+/* About: small "eng day" polaroid beside the intro blurb (alignment A:
+   right edge flush with the container, top aligned with the $ prompt line).
+   Tilts right to contrast the hero polaroid, which leans left. */
+.about-intro-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.about-polaroid-column {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 0.4rem;
+}
+
+.polaroid.polaroid-small {
+  width: 14rem;
+  max-width: 100%;
+  /* 20% shorter than the instax ratio (54/86) at the same width */
+  aspect-ratio: 54 / 68.8;
+}
+
+.polaroid.polaroid-small[data-rotation="right"] {
+  transform: rotate(2.6deg);
+}
+
+.polaroid-small .polaroid-surface {
+  box-shadow:
+    0 0.2px 0.4px rgba(43, 33, 19, 0.08),
+    0 1.5px 2px rgba(43, 33, 19, 0.09),
+    0 6px 12px rgba(43, 33, 19, 0.09);
+}
+
+.polaroid-small .polaroid-image {
+  /* frame is shorter than the portrait photo, so keep the face in view */
+  object-position: 30% 38%;
+  filter: saturate(0.8) brightness(0.96) contrast(0.94);
+}
+
+/* source photo is small (428px), so no hover zoom */
+.polaroid-small:hover .polaroid-image {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .about-intro-grid {
+    grid-template-columns: minmax(0, 43rem) minmax(21rem, 1fr);
+    align-items: start;
+    gap: 3rem;
+  }
+
+  /* Desktop: 80% of the hero polaroid's width (22.59rem), sharing its vertical
+     center axis. The hero polaroid is flush right minus 0.7rem, so the 80% one
+     needs 0.7rem + half the width difference of right margin. The small
+     negative top margin lets its top edge hang just above "$ cat about.md". */
+  .about-polaroid-column {
+    justify-content: flex-end;
+    padding-left: 0;
+    margin-top: -0.875rem;
+    padding-right: calc(0.7rem + (22.59rem - 18.07rem) / 2);
+  }
+
+  .polaroid.polaroid-small {
+    width: 18.07rem;
   }
 }

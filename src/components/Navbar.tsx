@@ -7,6 +7,7 @@ import { MoonIcon, SunIcon } from "@/components/Icons";
 
 const navLinks = [
   { label: "about", href: "#about" },
+  { label: "exp", href: "#experience" },
   { label: "projects", href: "#projects" },
   { label: "misc", href: "#misc" },
 ];
@@ -56,7 +57,7 @@ export function Navbar() {
         <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-5 py-4 md:px-12">
           <Link
             href="#top"
-            className="nav-link courier-text text-[0.92rem] tracking-[0.18em] text-[var(--text)] transition-opacity duration-300 hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
+            className="nav-link courier-text text-[0.92rem] tracking-[var(--track-wide)] text-[var(--text)] transition-opacity duration-300 hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
           >
             ~/emily
           </Link>
@@ -67,7 +68,7 @@ export function Navbar() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="nav-link group relative pb-1 text-[0.9rem] tracking-[0.04em] text-[var(--text)] transition-opacity duration-300"
+                  className="nav-link group relative pb-1 text-[0.9rem] tracking-[var(--track-label)] text-[var(--text)] transition-opacity duration-300"
                 >
                   {link.label}
                   <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--text)] transition-transform duration-300 ease-out group-hover:scale-x-100" />

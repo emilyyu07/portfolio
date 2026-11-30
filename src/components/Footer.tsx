@@ -73,7 +73,7 @@ export function Footer() {
       </div>
       <div className="footer-sunset-wash absolute inset-0" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] gap-12 px-5 py-24 font-[700] text-[#ffffe3] md:grid-cols-[1.4fr_0.8fr] md:px-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] gap-12 px-5 py-24 font-[700] text-[#f1eee2] md:grid-cols-[1.4fr_0.8fr] md:px-12">
         <div>
           <a
             href={`mailto:${siteData.email}`}
@@ -99,7 +99,7 @@ export function Footer() {
                   aria-label={social.label}
                   target={social.href.startsWith("mailto:") ? undefined : "_blank"}
                   rel={social.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                  className="social-wrap text-[#ffffe3] transition-opacity duration-300 hover:opacity-80"
+                  className="social-wrap text-[#f1eee2] transition-opacity duration-300 hover:opacity-80"
                 >
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
@@ -108,10 +108,10 @@ export function Footer() {
           </div>
 
           <div className="space-y-3 text-left md:text-right">
-            <p className="courier-text text-[0.82rem] tracking-[0.2em] text-[#ffffe3]">
+            <p className="courier-text text-[0.82rem] tracking-[0.2em] text-[#f1eee2]">
               reach out ^
             </p>
-            <p className="courier-text text-[0.78rem] tracking-[0.18em] text-[#ffffe3]">
+            <p className="courier-text text-[0.78rem] tracking-[0.18em] text-[#f1eee2]">
               © 2026 emily yu
             </p>
           </div>

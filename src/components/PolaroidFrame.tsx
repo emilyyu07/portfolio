@@ -8,6 +8,8 @@ type PolaroidFrameProps = {
   className?: string;
   rotation?: "left" | "right" | "none";
   caption?: string;
+  priority?: boolean;
+  sizes?: string;
 };
 
 export function PolaroidFrame({
@@ -16,6 +18,8 @@ export function PolaroidFrame({
   className = "",
   rotation = "left",
   caption = "",
+  priority = true,
+  sizes = "(max-width: 1023px) 88vw, 44vw",
 }: PolaroidFrameProps) {
   return (
     <figure className={`polaroid ${className}`.trim()} data-rotation={rotation}>
@@ -25,12 +29,14 @@ export function PolaroidFrame({
             src={src}
             alt={alt}
             fill
-            priority
-            sizes="(max-width: 1023px) 88vw, 44vw"
+            priority={priority}
+            sizes={sizes}
             className="polaroid-image"
           />
         </div>
-        <figcaption className="polaroid-caption">{caption}</figcaption>
+        {caption ? (
+          <figcaption className="polaroid-caption">{caption}</figcaption>
+        ) : null}
       </div>
     </figure>
   );
