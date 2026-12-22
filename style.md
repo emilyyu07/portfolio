@@ -11,6 +11,7 @@ Use this as a quick reference while editing `src/app/globals.css`.
 | **Base page behavior** | 35–62 | `html`, `body`, global transitions, selection color | Smooth scroll, global font, global background/text, transition feel |
 | **Terminal text utilities** | 64–80 | `.courier-text`, `.terminal-label`, `.meta-text` | Terminal-style typography sizing/spacing |
 | **About section text styles** | 82–137 | `.about-*`, `.experience-command` | About heading/command look, intro paragraph tone, cursor styling |
+| **Experience details** | after `.experience-command` | `.experience-row`, `.experience-toggle`, `.experience-panel`, `.experience-cmd`, `.experience-bullets`, `.experience-key`, `.experience-stack` | Expandable `$ head -n` snippet: toggle, dashed left rule, tree bullets, key-phrase emphasis (content lives in `siteData.ts` → `experiences[].details`) |
 | **Projects section** | 139–256 | `.projects-*`, `.project-*` | Row spacing, hover background, terminal preview card, project metadata text |
 | **Hero text effect + layout helpers** | 258–291 | `.sunset-text`, `.type-cursor`, `.hero-*` | Sunset text effect, typing cursor animation, hero grid alignment |
 | **Polaroid component styles** | 293–427 | `.polaroid-*` | Frame shape, paper texture, shadow depth, image crop/zoom |

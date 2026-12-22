@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ExperienceItem } from "@/components/ExperienceItem";
 import { PolaroidFrame } from "@/components/PolaroidFrame";
 import { siteData } from "@/lib/siteData";
 
@@ -75,27 +76,11 @@ export function About() {
       >
         <p className="experience-command">$ ls -l experience/</p>
         {siteData.experiences.map((experience) => (
-          <motion.article
+          <ExperienceItem
             key={`${experience.role}-${experience.company}`}
+            experience={experience}
             variants={itemReveal}
-            className="grid gap-5 border-b border-[var(--border)] pb-7 md:grid-cols-[1.35fr_0.9fr] md:items-start"
-          >
-            <div>
-              <p className="courier-text text-[1rem] tracking-[var(--track-label)] text-[var(--text)]">
-                {">_"} {experience.role}
-              </p>
-              <p className="meta-text pl-8 pt-3">{experience.subtext}</p>
-            </div>
-
-            <div className="flex flex-col gap-2 text-right text-[var(--muted)] md:items-end">
-              <span className="text-[1rem] font-[400] tracking-[var(--track-label)] text-[var(--text)]">
-                {experience.company}
-              </span>
-              <span className="text-[0.85rem] tracking-[var(--track-wide)] text-[var(--muted)]">
-                {experience.timeFrame}
-              </span>
-            </div>
-          </motion.article>
+          />
         ))}
       </motion.div>
     </motion.section>

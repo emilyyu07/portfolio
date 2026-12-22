@@ -1,3 +1,66 @@
+export type Experience = {
+  role: string;
+  subtext: string;
+  company: string;
+  timeFrame: string;
+  /** Optional expandable snippet. Wrap each bullet's key phrase in **double asterisks**. */
+  details?: {
+    slug: string;
+    bullets: string[];
+    stack: string[];
+  };
+};
+
+const experiences: readonly Experience[] = [
+  {
+    role: "software engineer intern",
+    subtext: "market data tools for trading",
+    company: "bmo capital markets",
+    timeFrame: "sept 2026 - dec 2026",
+    details: {
+      slug: "bmo-cm",
+      bullets: [
+        "optimized the **rag evaluation pipeline** for an internal data-governance chatbot, cutting benchmark runs from ~1 hr to under 40 min by halving grading work, pooling llm clients, and tuning concurrency to rate limits.",
+        "built a **daily pnl-attribution save-down** for the us and cad rates desks, archiving live trading data to parquet through airflow so historical attribution stays viewable past the feed's 3-month retention.",
+        "made the **intraday market-data refresh** behind the rates trading dashboards self-healing, using per-asset-class scheduling and hard timeouts to restart hung workers instead of silently serving stale data.",
+      ],
+      stack: [
+        "python",
+        "flask",
+        "postgresql",
+        "airflow",
+        "langchain",
+        "kubernetes",
+        "react",
+      ],
+    },
+  },
+  {
+    role: "ai automation engineer",
+    subtext: "autonomous ai pipelines",
+    company: "edvisingu ai",
+    timeFrame: "may 2026 - present",
+  },
+  {
+    role: "software developer intern",
+    subtext: "internal tooling",
+    company: "skyjack inc.",
+    timeFrame: "jan 2026 - may 2026",
+  },
+  {
+    role: "software developer",
+    subtext: "ground station subteam",
+    company: "uw orbital",
+    timeFrame: "jan 2026 - present",
+  },
+  {
+    role: "ios developer",
+    subtext: "mental health + wellness apps",
+    company: "career education council",
+    timeFrame: "jun 2024 - aug 2024",
+  },
+];
+
 export const siteData = {
   email: "emily.yu1@uwaterloo.ca",
   sunsetImage:
@@ -8,38 +71,7 @@ export const siteData = {
   ],
   intro:
     "hi, i'm emily! i'm a computer engineering student at the university of waterloo focused on backend engineering. i'm interested in exploring data infrastructure, distributed systems, and performance engineering, with an eye toward how these come together in financial systems modeling. i love learning new technologies, building, and growing along the way. always happy to chat, so feel free to reach out!",
-  experiences: [
-    {
-      role: "software engineer intern",
-      subtext: "market data tools for trading",
-      company: "bmo capital markets",
-      timeFrame: "sept 2026 - present",
-    },
-    {
-      role: "ai automation engineer",
-      subtext: "autonomous ai pipelines",
-      company: "edvisingu ai",
-      timeFrame: "may 2026 - present",
-    },
-    {
-      role: "software developer intern",
-      subtext: "internal tooling",
-      company: "skyjack inc.",
-      timeFrame: "jan 2026 - may 2026",
-    },
-    {
-      role: "software developer",
-      subtext: "ground station subteam",
-      company: "uw orbital",
-      timeFrame: "jan 2026 - present",
-    },
-    {
-      role: "ios developer",
-      subtext: "mental health + wellness apps",
-      company: "career education council",
-      timeFrame: "jun 2024 - aug 2024",
-    },
-  ],
+  experiences,
   projects: [
     {
       name: "touch/",
